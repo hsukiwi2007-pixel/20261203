@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣 22 縣市 3D 浮島｜數學集章冒險</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <!-- 開始角色建立視窗 -->
+  <div id="start-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2>建立你的旅行角色</h2>
+
+      <div class="form-group">
+        <label for="nickname-input">玩家暱稱</label>
+        <input id="nickname-input" type="text" maxlength="12" placeholder="輸入暱稱（預設：旅人）" />
+      </div>
+
+      <div class="form-group">
+        <label>性別</label>
+        <div id="gender-group" class="choice-row">
+          <button type="button" class="choice-btn active" data-val="male">男生</button>
+          <button type="button" class="choice-btn" data-val="female">女生</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>上衣顏色</label>
+        <div id="shirt-colors" class="swatch-row"></div>
+      </div>
+
+      <div class="form-group">
+        <label>頭髮顏色</label>
+        <div id="hair-colors" class="swatch-row"></div>
+      </div>
+
+      <div class="form-group">
+        <label>是否背背包</label>
+        <div id="backpack-group" class="choice-row">
+          <button type="button" class="choice-btn active" data-val="true">背背包</button>
+          <button type="button" class="choice-btn" data-val="false">不背背包</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>是否帶著寵物</label>
+        <div id="pet-group" class="choice-row">
+          <button type="button" class="choice-btn active" data-val="true">帶著寵物</button>
+          <button type="button" class="choice-btn" data-val="false">不帶寵物</button>
+        </div>
+      </div>
+
+      <button id="start-game-btn" type="button" class="start-btn">開始冒險</button>
+    </div>
+  </div>
+
+  <!-- 數學選擇題考題視窗 -->
+  <div id="quiz-modal" class="modal-backdrop" style="display: none;">
+    <div class="modal-card quiz-card">
+      <div class="quiz-header">
+        <span id="quiz-county-badge" class="county-badge">台北市集章點</span>
+        <button id="quiz-close-btn" type="button" class="icon-close-btn" aria-label="關閉">✕</button>
+      </div>
+      <h3 id="quiz-question-text" class="quiz-question">題目載入中...</h3>
+      <div id="quiz-options-list" class="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <div class="quiz-actions">
+        <button id="quiz-submit-btn" type="button" class="start-btn">送出答案</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全部答對完成訊息橫幅 -->
+  <div id="completion-banner" class="completion-banner" style="display: none;">
+    <div class="completion-card">
+      <div class="completion-title">🎉 恭喜完成全部 5 題數學挑戰！</div>
+      <div class="completion-sub">台北市、台中市、花蓮縣、高雄市、澎湖縣 5 個集章點皆已收集完成（✓ 5/5）！</div>
+      <button id="completion-dismiss-btn" type="button" class="completion-btn">繼續自由探索</button>
+    </div>
+  </div>
+
+  <!-- 底部短暫提示訊息 -->
+  <div id="status-toast" class="toast-msg"></div>
+
+  <script src="scene.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>
